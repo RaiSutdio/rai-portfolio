@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://raiwebstudio.pages.dev/</loc>
-  </url>
+  <url><loc>https://raiwebstudio.pages.dev/</loc></url>
+  <url><loc>https://raiwebstudio.pages.dev/blog/</loc></url>
+  <url><loc>https://raiwebstudio.pages.dev/blog/small-business-website-cost-uk/</loc></url>
+  <url><loc>https://raiwebstudio.pages.dev/blog/signs-business-website-needs-redesign/</loc></url>
+  <url><loc>https://raiwebstudio.pages.dev/blog/wordpress-vs-shopify-small-business/</loc></url>
 </urlset>
