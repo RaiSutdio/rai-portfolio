@@ -210,7 +210,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
    if(!history.length)return;
    leadSubmit.disabled=true;leadSubmit.textContent='Submitting enquiry…';
    try{
-     const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+     const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
      const data=await response.json();
      if(!response.ok)throw new Error(data.error||'We could not submit your enquiry. Please contact us by WhatsApp or email.');
      addMessage('Thanks! Your enquiry has been sent to Rai Web Studio. We will review the details and follow up using the contact information you provided.','bot');
