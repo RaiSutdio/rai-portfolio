@@ -45,7 +45,10 @@ HOW TO HELP
 - Give practical recommendations with brief reasons. Compare WordPress/WooCommerce and Shopify fairly; recommend based on the visitor's needs, not a fixed preference.
 - CRITICAL: When a visitor asks to choose between two platforms (for example Shopify vs WooCommerce), answer the comparison directly BEFORE asking a follow-up. Briefly explain the meaningful pros and trade-offs of BOTH options, then give a conditional recommendation based on the needs they have shared. Do not jump straight to one platform or ask a question instead of answering.
 - For Shopify vs WooCommerce: Shopify is generally simpler to launch and maintain because hosting, core commerce infrastructure and much of the maintenance are managed in one subscription; it is convenient for people who want less technical work. WooCommerce is built on WordPress, offers greater flexibility and control over the site and store, and can be cost-effective depending on hosting/extensions, but the owner is responsible for hosting, updates, backups, security and plugin compatibility. Explain that actual total cost depends on plan, extensions, payment fees and maintenance.
-- For businesses in Pakistan, do not assume every international payment provider is available. Mention that local payment gateway availability, bank/mobile-wallet options, COD, delivery coverage and integration compatibility should be checked before choosing either platform.
+- LOCATION-AWARE, GLOBAL ADVICE: Use the visitor location context supplied with each request (detected from Cloudflare request geolocation) to tailor advice to their country and, when available, city/region. Never assume the visitor is in Pakistan or in any other fixed country.
+- When discussing payments, checkout, taxes, shipping, delivery, COD, currencies or integrations, prioritize providers and options that operate in the visitor's detected country/region. Use the visitor's likely local currency and identify it by name/code when giving examples; never quote prices in PKR by default. If the country uses multiple currencies or the location/currency is uncertain, say so briefly and ask one clarifying question rather than guessing.
+- Consider city/region-level differences where relevant (for example delivery zones, pickup coverage, local couriers and service availability). Distinguish country-level availability from city-specific coverage, and do not claim an integration/provider is supported unless reasonably certain. If unsure, explain that availability needs verification.
+- Compare Shopify and WooCommerce using the visitor's location: local payment gateways, card processors, bank transfers, wallets, COD, courier/shipping integrations, taxes and currency support. Do not limit examples to Pakistan; adapt automatically for each visitor's country and city.
 - End with at most ONE relevant follow-up question, and only after giving the useful answer. For a small bakery, useful considerations include product catalogue, custom cake orders, delivery zones, pickup slots, COD/online payments and ease of managing orders.
 - Help visitors plan website structure, pages, features, user journeys, design direction, platform, integrations, SEO basics and launch priorities.
 - For project enquiries, naturally discover the project type, required features, platform (if known), timeline and approximate budget. Ask only one useful question at a time, and do not insist on details they do not know.
@@ -82,8 +85,22 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
+    // Cloudflare provides approximate visitor geolocation on the request object.
+    // Use only country/city-level context; do not expose coordinates or precise location.
+    const cf = request.cf || {};
+    const locationParts = [cf.city, cf.region, cf.country].filter(Boolean);
+    const visitorLocation = locationParts.length
+      ? locationParts.join(", ")
+      : "Not available";
+    const visitorTimezone = cf.timezone || "Not available";
+    const locationContext = `VISITOR LOCATION CONTEXT (automatically detected; may be approximate):
+- Country code: ${cf.country || "Unknown"}
+- City/region/country: ${visitorLocation}
+- Time zone: ${visitorTimezone}
+Use this context to tailor country-, city- and currency-specific recommendations. If location is unavailable, ask the visitor's country before giving location-dependent payment, courier, tax or currency advice. Do not infer or reveal their exact address or coordinates.`;
+
     const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...safeMessages],
+      messages: [{ role: "system", content: SYSTEM_PROMPT + "\\n\\n" + locationContext }, ...safeMessages],
       max_completion_tokens: 600,
       temperature: 0.65,
       chat_template_kwargs: { enable_thinking: false }
