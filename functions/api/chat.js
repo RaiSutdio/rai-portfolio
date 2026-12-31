@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
       max_tokens: 450,
       temperature: 0.55
     });
-    const response = typeof result === "string" ? result : (result.response || result.result || "");
+    const response = typeof result === "string" ? result : (result.choices?.[0]?.message?.content || result.response || result.result || "");
     if (!response) throw new Error("Empty model response");
     return Response.json({ response: String(response).slice(0, 3000) }, {
       headers: { "Cache-Control": "no-store" }
