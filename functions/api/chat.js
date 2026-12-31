@@ -43,8 +43,9 @@ export async function onRequestPost({ request, env }) {
     }
     const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
       messages: [{ role: "system", content: SYSTEM_PROMPT }, ...safeMessages],
-      max_tokens: 450,
-      temperature: 0.55
+      max_completion_tokens: 450,
+      temperature: 0.55,
+      chat_template_kwargs: { enable_thinking: false }
     });
     const response = typeof result === "string" ? result : (result.choices?.[0]?.message?.content || result.response || result.result || "");
     if (!response) throw new Error("Empty model response");
@@ -52,6 +53,7 @@ export async function onRequestPost({ request, env }) {
       headers: { "Cache-Control": "no-store" }
     });
   } catch (error) {
+    console.error("Rai AI Assistant error:", error);
     return Response.json({ error: "Sorry, the assistant is temporarily unavailable. Please try again or contact us directly." }, { status: 500 });
   }
 }
