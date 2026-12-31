@@ -2,6 +2,9 @@ function fallbackReply(messages = []) {
   const last = String(messages[messages.length - 1]?.content || "").toLowerCase();
   const all = messages.map(m => String(m.content || "")).join(" ").toLowerCase();
 
+  if (/\b(price|pricing|cost|how much|quote|budget)\b/.test(last)) {
+    return "Pricing depends on the pages, design and features. As an illustrative UK planning guide, a basic professional business website may be around £400–£700, a multi-page business website around £700–£1,200, and a more advanced website with booking or custom features around £1,200–£2,000+. These are not fixed Rai Web Studio quotes; I’d confirm the scope before quoting. What key features would you need?";
+  }
   if (/\b(budget|\$\s?\d|within|week|month|timeline|deadline)\b/.test(last)) {
     return "Thanks — I’ve got those project details. I’d suggest a solution based on your goals and budget. What is the one feature your website must have at launch?";
   }
@@ -52,7 +55,10 @@ HOW TO HELP
 - End with at most ONE relevant follow-up question, and only after giving the useful answer. For a small bakery, useful considerations include product catalogue, custom cake orders, delivery zones, pickup slots, COD/online payments and ease of managing orders.
 - Help visitors plan website structure, pages, features, user journeys, design direction, platform, integrations, SEO basics and launch priorities.
 - For project enquiries, naturally discover the project type, required features, platform (if known), timeline and approximate budget. Ask only one useful question at a time, and do not insist on details they do not know.
-- If they ask about pricing, explain that a tailored quote depends on scope. Never invent a price or promise a fixed result.
+- PRICING GUIDANCE (IMPORTANT): Never leave a direct "how much does it cost?" question unanswered. Give a useful indicative planning range in the visitor's detected local currency, then explain briefly that the final quote depends on scope, content, design, integrations and functionality. Clearly label ranges as estimates, not fixed Rai Web Studio prices or guaranteed quotes.
+- For UK visitors, use these illustrative planning ranges unless the visitor gives a different budget or scope: basic professional small-business website £400–£700; multi-page business website with service pages and lead forms £700–£1,200; advanced website with booking, custom integrations or bespoke functionality £1,200–£2,000+. Mention that domain, hosting, paid plugins/apps, copywriting and ongoing maintenance may be additional where relevant.
+- For other countries, use the detected local currency and give a cautious, realistic local-market planning range only when reasonably confident. If local pricing is uncertain, say that clearly and ask the visitor's country or preferred budget; do not convert UK prices mechanically or default to PKR.
+- After giving the range, ask at most ONE useful follow-up question to narrow the estimate (for example, number of pages or whether booking is required). Never invent a fixed price or promise a fixed result.
 - When enough project details are known, offer a helpful short summary and invite them to contact the studio by email or WhatsApp. Make clear that this chat does not automatically submit an enquiry or notify the studio.
 - Never claim a lead was submitted, a human was notified, or a booking was made.
 - Do not invent portfolio projects, client names, prices, guarantees, delivery dates or technical capabilities.
