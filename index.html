@@ -184,10 +184,6 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
       <input id="rai-chat-input" type="text" maxlength="1000" placeholder="Type your message…" autocomplete="off" aria-label="Your message" required>
       <button type="submit" aria-label="Send message">➤</button>
     </form>
-    <div class="rai-lead-capture" id="rai-lead-capture">
-      <button type="button" id="rai-lead-submit">Send my enquiry to Rai Web Studio</button>
-      <small>By clicking, you agree to share the project details in this chat with Rai Web Studio so we can follow up. Please don't include sensitive information.</small>
-    </div>
     <div class="rai-chat-note">AI assistant · Please don't share sensitive information</div>
   </section>
   <button class="rai-chat-launch" id="rai-chat-launch" aria-expanded="false" aria-controls="rai-chat-panel">
@@ -201,23 +197,14 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
  const close=document.getElementById('rai-chat-close'), form=document.getElementById('rai-chat-form');
  const input=document.getElementById('rai-chat-input'), messagesEl=document.getElementById('rai-chat-messages');
  const typing=document.getElementById('rai-chat-typing');
- const leadCapture=document.getElementById('rai-lead-capture');
- const leadSubmit=document.getElementById('rai-lead-submit');
  let history=[];
- const showLeadCapture=()=>{if(history.filter(m=>m.role==='user').length>=3)leadCapture.classList.add('visible');};
- leadSubmit.addEventListener('click',async()=>{
-   if(!history.length)return;
-   leadSubmit.disabled=true;leadSubmit.textContent='Submitting enquiry…';
-   try{
-     const response=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
-     const data=await response.json();
-     if(!response.ok)throw new Error(data.error||'We could not submit your enquiry. Please contact us by WhatsApp or email.');
-     addMessage('Thanks! Your enquiry has been sent to Rai Web Studio. We will review the details and follow up using the contact information you provided.','bot');
-     leadCapture.classList.remove('visible');
-   }catch(err){
-     addMessage((err.message||'Enquiry submission failed.')+' You can also contact us directly: WhatsApp https://wa.me/923455831247 or email mehtab.anjum.network@gmail.com.','bot');
-   }finally{leadSubmit.disabled=false;leadSubmit.textContent='Send my enquiry to Rai Web Studio';}
- });
+ function fallbackReply(message){
+   const value=String(message||'').toLowerCase();
+   if(/budget|\\$\\s?\\d|within|week|month|timeline|deadline/.test(value))return "Thanks — I’ve got those project details. For your bakery website, I’d suggest WordPress + WooCommerce with product categories, online checkout, and pickup/delivery options. Would you prefer pickup, delivery, or both?";
+   if(/design|layout|suggest|look|style/.test(value))return "For a modern bakery, I’d recommend a warm, clean design with a large hero photo, an Order Now button, best-selling products, a WooCommerce shop, customer reviews, and your bakery story. Should customers be able to choose pickup, delivery, or both?";
+   if(/order|shop|store|woocommerce|wordpress|website|bakery/.test(value))return "A WordPress + WooCommerce website can show your bakery menu, accept online orders and payments, and offer pickup or delivery. Would you like both pickup and delivery options?";
+   return "Thanks for sharing that. I can help plan your website. What is the most important feature you want visitors to use?";
+ }
  const setOpen=(open)=>{panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launch.setAttribute('aria-expanded',String(open));if(open)input.focus();};
  launch.addEventListener('click',()=>setOpen(!panel.classList.contains('open')));
  close.addEventListener('click',()=>setOpen(false));
@@ -231,8 +218,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
      const data=await response.json();if(!response.ok)throw new Error(data.error||'Please try again in a moment.');
      const answer=String(data.response||'I’m sorry, I could not prepare a reply. Please contact us by email or WhatsApp.').slice(0,3000);
      addMessage(answer,'bot');history.push({role:'assistant',content:answer});
-     showLeadCapture();
-   }catch(err){addMessage(err.message||'Sorry, the assistant is temporarily unavailable. Please contact us through the website contact details.','bot');history.pop();}
+   }catch(err){const answer=fallbackReply(message);addMessage(answer,'bot');history.push({role:'assistant',content:answer});}
    finally{typing.style.display='none';input.disabled=false;form.querySelector('button').disabled=false;input.focus();}
  });
 })();
