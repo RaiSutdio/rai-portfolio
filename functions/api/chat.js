@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
 Use this context to tailor country-, city- and currency-specific recommendations. If location is unavailable, ask the visitor's country before giving location-dependent payment, courier, tax or currency advice. Do not infer or reveal their exact address or coordinates.`;
 
     const result = await env.AI.run("@cf/google/gemma-4-26b-a4b-it", {
-      messages: [{ role: "system", content: SYSTEM_PROMPT + "\\n\\n" + locationContext }, ...safeMessages],
+      messages: [{ role: "system", content: SYSTEM_PROMPT + "\n\n" + locationContext }, ...safeMessages],
       max_completion_tokens: 600,
       temperature: 0.65,
       chat_template_kwargs: { enable_thinking: false }
