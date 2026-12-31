@@ -11,7 +11,7 @@ export async function onRequestPost({ request, env }) {
 
     const body = await request.json();
     const messages = Array.isArray(body.messages) ? body.messages : [];
-    if (!messages.length || messages.length > 12) return Response.json({ error: "Please continue the conversation before submitting an enquiry." }, { status: 400 });
+    if (!messages.length || messages.length > 40) return Response.json({ error: "Please continue the conversation before submitting an enquiry." }, { status: 400 });
 
     const transcript = messages.map((m) => ({
       role: m.role === "assistant" ? "assistant" : "user",
@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
           role: "system",
           content: 'Extract only facts the visitor explicitly provided. Return ONLY valid JSON with keys: name, business_type, project_type, platform, features, timeline, budget, contact_preference, email, phone, summary. Use empty strings for unknown values. Never infer missing facts. Do not include markdown or extra text.'
         },
-        { role: "user", content: JSON.stringify(transcript).slice(0, 10000) }
+        { role: "user", content: JSON.stringify(transcript).slice(0, 20000) }
       ],
       max_completion_tokens: 350,
       temperature: 0.1,
@@ -64,6 +64,11 @@ export async function onRequestPost({ request, env }) {
     if (!webhookResponse.ok) {
       console.error("Lead webhook returned", webhookResponse.status);
       return Response.json({ error: "We couldn't save your enquiry just now. Please try WhatsApp or email instead." }, { status: 502 });
+    }
+    const webhookResult = await webhookResponse.json().catch(() => null);
+    if (!webhookResult || webhookResult.success !== true) {
+      console.error("Lead webhook did not confirm saving the enquiry");
+      return Response.json({ error: "We couldn't confirm that your enquiry was saved. Please try WhatsApp or email instead." }, { status: 502 });
     }
 
     return Response.json({ success: true }, { headers: { "Cache-Control": "no-store" } });
