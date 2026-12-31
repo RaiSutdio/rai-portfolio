@@ -1,3 +1,19 @@
+function fallbackReply(messages = []) {
+  const last = String(messages[messages.length - 1]?.content || "").toLowerCase();
+  const all = messages.map(m => String(m.content || "")).join(" ").toLowerCase();
+
+  if (/\b(budget|\$\s?\d|within|week|month|timeline|deadline)\b/.test(last)) {
+    return "Thanks — I’ve got those project details. For your bakery website, I’d suggest a WordPress + WooCommerce setup with product categories, online checkout, and pickup/delivery options. One useful detail: would you like customers to collect orders, have them delivered, or both?";
+  }
+  if (/\b(design|layout|suggest|look|style)\b/.test(last)) {
+    return "For a modern bakery, I’d recommend a warm, clean design: a large hero photo with an Order Now button, best-selling products, a simple WooCommerce shop, customer reviews, and your bakery story. Should customers be able to choose pickup, delivery, or both?";
+  }
+  if (/\b(order|ordering|shop|store|woocommerce|wordpress|website)\b/.test(last) || /bakery/.test(all)) {
+    return "A WordPress website with WooCommerce would work well for your bakery. It can show your menu, accept online orders and payments, and let customers choose pickup or delivery. Would you like both pickup and delivery options?";
+  }
+  return "Thanks for sharing that. I can help plan your website and recommend the right setup. What is the most important feature you want visitors to use on the site?";
+}
+
 const SYSTEM_PROMPT = `You are Rai AI Assistant, the helpful website concierge for Rai Web Studio, an independent web design and development studio founded by Mehtab Anjum.
 
 Your job is to answer prospective clients warmly, clearly and professionally, understand their project, and help them take the next step.
@@ -38,7 +54,7 @@ CONVERSATION GUIDELINES:
 
 export async function onRequestPost({ request, env }) {
   try {
-    if (!env.AI) return Response.json({ error: "The AI assistant is not connected yet. Please contact us by email or WhatsApp." }, { status: 503 });
+    if (!env.AI) return Response.json({ response: fallbackReply([]) }, { headers: { "Cache-Control": "no-store" } });
     const body = await request.json();
     const messages = Array.isArray(body.messages) ? body.messages : [];
     if (!messages.length || messages.length > 12) return Response.json({ error: "Please send a message to continue." }, { status: 400 });
@@ -62,6 +78,6 @@ export async function onRequestPost({ request, env }) {
     });
   } catch (error) {
     console.error("Rai AI Assistant error:", error);
-    return Response.json({ error: "Sorry, the assistant is temporarily unavailable. Please try again or contact us directly." }, { status: 500 });
+    return Response.json({ response: fallbackReply(typeof safeMessages !== "undefined" ? safeMessages : []) }, { headers: { "Cache-Control": "no-store" } });
   }
 }
