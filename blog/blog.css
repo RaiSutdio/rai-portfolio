@@ -14,3 +14,19 @@
   html.rai-cursor-active .rai-cursor-dot,html.rai-cursor-active .rai-cursor-glow{opacity:1}
   html.rai-cursor-active .rai-cursor-dot.is-hover{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
 }
+
+
+/* Soft micro-interactions — hover, press, open & close */
+@media (prefers-reduced-motion:no-preference){
+  :where(a,button,.button,.cta,.post-card,.service-card,.project-card,.portfolio-card,.rai-chat-launch,.rai-chat-close){transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease,opacity .22s ease}
+  :where(button,.button,.cta,.rai-chat-launch):active{transform:translateY(1px) scale(.975)}
+  :where(a,button,.button,.cta):focus-visible{outline:2px solid rgba(105,177,226,.75);outline-offset:3px}
+  :where(.post-card,.service-card,.project-card,.portfolio-card):hover{transform:translateY(-3px);border-color:rgba(112,174,218,.42);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+  .nav.open{animation:rai-soft-open .24s ease both}
+  .nav-dropdown.open .nav-submenu{animation:rai-soft-open .2s ease both;transform-origin:top center}
+  .rai-chat-panel.open{animation:rai-soft-open .24s ease both;transform-origin:bottom right}
+  .rai-chat-close:hover{transform:rotate(90deg);color:#72dce5}
+  .rai-chat-launch:hover,.button:hover,.cta:hover{box-shadow:0 7px 22px rgba(66,145,205,.2)}
+  @keyframes rai-soft-open{from{opacity:0;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){:where(a,button,.button,.cta,.post-card,.service-card,.project-card,.portfolio-card){transition:none!important}}
