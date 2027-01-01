@@ -73,8 +73,6 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
 })();
 </script>
 
-/* Accessible Services submenu */
-(()=>{const group=document.querySelector('.nav-dropdown');if(!group)return;const toggle=group.querySelector('.nav-dropdown-toggle');const nav=document.getElementById('primary-navigation');const setOpen=open=>{group.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Hide service pages':'Show service pages')};toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));group.querySelectorAll('.nav-submenu a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});if(nav)nav.addEventListener('click',e=>{if(e.target.closest('a')&&!e.target.closest('.nav-submenu'))setOpen(false)});window.addEventListener('resize',()=>{if(window.innerWidth>760)setOpen(false)})})();
 
 <script>
 (()=>{
