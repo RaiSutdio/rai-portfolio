@@ -75,4 +75,22 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
 
 /* Accessible Services submenu */
 (()=>{const group=document.querySelector('.nav-dropdown');if(!group)return;const toggle=group.querySelector('.nav-dropdown-toggle');const nav=document.getElementById('primary-navigation');const setOpen=open=>{group.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Hide service pages':'Show service pages')};toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));group.querySelectorAll('.nav-submenu a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});if(nav)nav.addEventListener('click',e=>{if(e.target.closest('a')&&!e.target.closest('.nav-submenu'))setOpen(false)});window.addEventListener('resize',()=>{if(window.innerWidth>760)setOpen(false)})})();
+
+<script>
+(()=>{
+ const fine=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+ if(!fine.matches)return;
+ const dot=document.createElement('span'),glow=document.createElement('span');
+ dot.className='rai-cursor-dot';glow.className='rai-cursor-glow';
+ document.body.append(glow,dot);document.documentElement.classList.add('rai-cursor-active');
+ let x=-100,y=-100,gx=-100,gy=-100,frame=0;
+ const move=e=>{x=e.clientX;y=e.clientY;dot.style.transform='translate3d('+x+'px,'+y+'px,0)';if(!frame)frame=requestAnimationFrame(follow)};
+ const follow=()=>{gx+=(x-gx)*.18;gy+=(y-gy)*.18;glow.style.transform='translate3d('+gx+'px,'+gy+'px,0)';if(Math.abs(x-gx)+Math.abs(y-gy)>.2)frame=requestAnimationFrame(follow);else frame=0};
+ document.addEventListener('pointermove',move,{passive:true});
+ document.addEventListener('pointerover',e=>{if(e.target.closest('a,button,[role="button"],input,textarea,select,label'))dot.classList.add('is-hover');});
+ document.addEventListener('pointerout',e=>{if(e.target.closest('a,button,[role="button"],input,textarea,select,label'))dot.classList.remove('is-hover');});
+ document.addEventListener('pointerdown',()=>dot.style.opacity='.55');
+ document.addEventListener('pointerup',()=>dot.style.opacity='1');
+})();
+</script>
 </body></html>
