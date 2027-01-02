@@ -83,6 +83,33 @@
   html.rai-cursor-active .rai-cursor-dot,html.rai-cursor-active .rai-cursor-glow{opacity:1}
   html.rai-cursor-active .rai-cursor-dot.is-hover{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
 }
+
+/* Hero services slider */
+.hero-service-slider{max-width:535px;margin:24px 0 0;padding:16px 18px 13px;border:1px solid rgba(117,166,211,.24);border-radius:6px;background:linear-gradient(115deg,rgba(15,39,62,.88),rgba(9,25,41,.82));box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.service-slider-top,.service-slider-controls{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.service-slider-top{font-size:8px;font-weight:800;letter-spacing:.17em;color:#8fa9c3}
+.service-count{font:600 9px 'DM Sans';letter-spacing:.08em;color:#7089a3}.service-count b{color:var(--cyan);font-size:11px}
+.service-slider-track{position:relative;min-height:91px}
+.service-slide{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0 10px;animation:service-in .35s ease both}
+.service-slide[hidden]{display:none}
+.service-slide small{font-size:8px;letter-spacing:.15em;color:var(--cyan);font-weight:700}
+.service-slide h2{font:800 clamp(17px,2vw,21px)/1.2 Manrope;letter-spacing:-.035em;margin:6px 0 5px;color:#f1f6fc}
+.service-slide p{font-size:10px;line-height:1.6;color:#9db1c6;margin:0;max-width:420px}
+.service-slide>a{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid rgba(88,224,229,.35);border-radius:50%;color:var(--cyan);font-size:16px;transition:background .2s,transform .2s}
+.service-slide>a:hover{background:rgba(88,224,229,.12);transform:translate(2px,-2px)}
+.service-slider-controls{border-top:1px solid rgba(145,180,218,.13);padding-top:10px}
+.service-dots{display:flex;align-items:center;gap:7px}
+.service-dots button{width:6px;height:6px;padding:0;border:0;border-radius:8px;background:#526b84;cursor:pointer;transition:width .2s,background .2s}
+.service-dots button.is-active{width:20px;background:var(--cyan)}
+.service-dots button:focus-visible,.service-arrows button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.service-arrows{display:flex;gap:6px}
+.service-arrows button{width:25px;height:25px;border:1px solid rgba(145,180,218,.22);border-radius:4px;background:#10283e;color:#dce9f6;cursor:pointer;font-size:12px}
+.service-arrows button:hover{border-color:var(--cyan);color:var(--cyan)}
+@keyframes service-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.hero-service-slider{margin-top:22px;max-width:none}.service-slider-track{min-height:95px}.service-slide h2{font-size:19px}.service-slide p{font-size:10px}}
+@media(max-width:480px){.hero-service-slider{padding:14px 14px 11px}.service-slider-track{min-height:105px}.service-slide{gap:10px}.service-slide h2{font-size:17px}.service-slide p{font-size:9px;line-height:1.55}}
+@media(prefers-reduced-motion:reduce){.service-slide{animation:none}.service-slide>a,.service-dots button{transition:none}}
+
 </style>
 
 <style>
@@ -136,7 +163,43 @@
 <div class="announce">✦ &nbsp; AVAILABLE FOR SELECT PROJECTS <span>Working worldwide · Based in Pakistan</span></div>
 <header class="header wrap"><a class="brand" href="#top" aria-label="Rai Web Studio home"><img class="brand-logo" src="/assets/rai-web-studio-logo.svg" alt="Rai Web Studio — Build, Design, Grow"></a><button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button><nav class="nav" id="primary-navigation"><div class="nav-dropdown"><a class="nav-services-link" href="#services">Services</a><button class="nav-dropdown-toggle" type="button" aria-label="Show service pages" aria-expanded="false" aria-controls="services-submenu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><div class="nav-submenu" id="services-submenu"><a href="/services/wordpress-development/">WordPress Development</a><a href="/services/shopify-development/">Shopify Development</a><a href="/services/woocommerce-development/">WooCommerce Development</a><a href="/services/custom-web-development/">Custom Web Development</a><a href="/services/website-redesign-maintenance/">Website Redesign &amp; Maintenance</a><a href="/services/social-media-marketing/">Social Media Marketing</a></div></div><a href="#approach">Approach</a><a href="#work">Work</a><a href="#about">About</a><a href="/blog/">Blog</a><a class="cta" href="#contact">Let's build together ↗</a></nav></header>
 <main id="top">
-<section class="hero wrap"><div class="hero-copy"><div class="eyebrow">WEB DESIGN & DEVELOPMENT FOR GROWING BUSINESSES</div><h1>Professional websites.<br><span class="grad">A stronger business.</span></h1><p class="lead">We design and build polished WordPress, Shopify and custom websites that help your business earn trust, reach customers and grow online. From a new website to a smarter redesign, we make the process clear and collaborative.</p><div class="actions"><a class="btn" href="#contact">Discuss Your Project ↗</a><a class="link" href="#work">View Our Work ↓</a></div><div class="hero-proof" aria-label="Fiverr track record"><div><strong>294+</strong><span>Fiverr projects</span></div><i></i><div><strong>5.0 <b>★</b></strong><span>Client rating</span></div><i></i><div><strong>192</strong><span>Fiverr reviews</span></div></div><p class="hero-note">Personal attention.<br><b>Worldwide collaboration.</b></p></div><div class="visual showcase" aria-label="Illustrative responsive website design preview"><div class="showcase-glow"></div><div class="desktop-screen"><div class="screen-chrome"><span></span><span></span><span></span><div>raiwebstudio.pages.dev</div><b>↗</b></div><div class="site-canvas"><div class="site-nav"><strong>Rai<span> Web Studio</span></strong><div>HOME&nbsp;&nbsp; ABOUT&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</div><i>LET’S TALK ↗</i></div><div class="site-hero"><div class="site-copy"><small>BUILT FOR WHAT’S NEXT</small><h2>Make your <br>business <em>stand out.</em></h2><p>Thoughtful digital experiences that turn first impressions into lasting connections.</p><span>EXPLORE OUR SERVICES&nbsp; ↗</span></div><div class="site-art"><div class="art-orbit"></div><div class="art-card"><small>GROW WITH CONFIDENCE</small><b>Ideas into<br><em>impact.</em></b><span>✳ &nbsp; DESIGN · STRATEGY · DIGITAL</span></div><div class="art-dot"></div></div></div><div class="site-bottom"><div><b>01</b><span>Clear strategy</span></div><div><b>02</b><span>Distinctive design</span></div><div><b>03</b><span>Built to perform</span></div></div></div></div><div class="phone-screen"><div class="phone-speaker"></div><div class="phone-content"><div class="phone-nav"><b>Rai<span> Web Studio</span></b><i>☰</i></div><small>BUILT FOR WHAT’S NEXT</small><h3>Make your <br>business <em>stand out.</em></h3><p>Thoughtful digital experiences for growing businesses.</p><div class="phone-visual"><span>Ideas into<br><b>impact.</b></span><i>✳</i></div><div class="phone-cta">EXPLORE SERVICES&nbsp; ↗</div></div></div><div class="showcase-tag tag-top"><i>✳</i><span>Designed around your goals</span></div><div class="showcase-tag tag-bottom"><i>✓</i><span>Responsive on every screen</span></div></div></section>
+<section class="hero wrap"><div class="hero-copy"><div class="eyebrow">WEB DESIGN & DEVELOPMENT FOR GROWING BUSINESSES</div><h1>Professional websites.<br><span class="grad">A stronger business.</span></h1><p class="lead">We design and build polished WordPress, Shopify and custom websites that help your business earn trust, reach customers and grow online. From a new website to a smarter redesign, we make the process clear and collaborative.</p>
+
+<div class="hero-service-slider" aria-label="Explore our services">
+  <div class="service-slider-top"><span>EXPLORE OUR SERVICES</span><span class="service-count"><b id="service-current">01</b> / 05</span></div>
+  <div class="service-slider-track" id="hero-service-track">
+    <article class="service-slide is-active" data-service-slide aria-hidden="false">
+      <div><small>01 / WORDPRESS</small><h2>WordPress Development</h2><p>Custom, responsive websites built with WordPress, Elementor, Elementor Pro and Divi.</p></div>
+      <a href="/services/wordpress-development/" aria-label="Explore WordPress Development">↗</a>
+    </article>
+    <article class="service-slide" data-service-slide aria-hidden="true" hidden>
+      <div><small>02 / E-COMMERCE</small><h2>Shopify &amp; eCommerce</h2><p>Professional Shopify and WooCommerce stores, theme customisation and product experiences.</p></div>
+      <a href="/services/shopify-development/" aria-label="Explore Shopify and eCommerce">↗</a>
+    </article>
+    <article class="service-slide" data-service-slide aria-hidden="true" hidden>
+      <div><small>03 / DEVELOPMENT</small><h2>Custom Web &amp; Full Stack</h2><p>Purpose-built web experiences using HTML, CSS, JavaScript and modern backend technologies.</p></div>
+      <a href="/services/custom-web-development/" aria-label="Explore Custom Web and Full Stack Development">↗</a>
+    </article>
+    <article class="service-slide" data-service-slide aria-hidden="true" hidden>
+      <div><small>04 / WEBSITE CARE</small><h2>Redesign &amp; Maintenance</h2><p>Refresh an outdated website, improve usability and keep your online presence running smoothly.</p></div>
+      <a href="/services/website-redesign-maintenance/" aria-label="Explore Website Redesign and Maintenance">↗</a>
+    </article>
+    <article class="service-slide" data-service-slide aria-hidden="true" hidden>
+      <div><small>05 / DIGITAL GROWTH</small><h2>Social Media Marketing</h2><p>Content, creative design, account management and Facebook and Instagram advertising.</p></div>
+      <a href="/services/social-media-marketing/" aria-label="Explore Social Media Marketing">↗</a>
+    </article>
+  </div>
+  <div class="service-slider-controls">
+    <div class="service-dots" aria-label="Choose a service">
+      <button type="button" class="is-active" data-service-dot="0" aria-label="Show WordPress Development" aria-current="true"></button>
+      <button type="button" data-service-dot="1" aria-label="Show Shopify and eCommerce"></button>
+      <button type="button" data-service-dot="2" aria-label="Show Custom Web and Full Stack Development"></button>
+      <button type="button" data-service-dot="3" aria-label="Show Website Redesign and Maintenance"></button>
+      <button type="button" data-service-dot="4" aria-label="Show Social Media Marketing"></button>
+    </div>
+    <div class="service-arrows"><button type="button" id="service-prev" aria-label="Previous service">←</button><button type="button" id="service-next" aria-label="Next service">→</button></div>
+  </div>
+</div><div class="actions"><a class="btn" href="#contact">Discuss Your Project ↗</a><a class="link" href="#work">View Our Work ↓</a></div><div class="hero-proof" aria-label="Fiverr track record"><div><strong>294+</strong><span>Fiverr projects</span></div><i></i><div><strong>5.0 <b>★</b></strong><span>Client rating</span></div><i></i><div><strong>192</strong><span>Fiverr reviews</span></div></div><p class="hero-note">Personal attention.<br><b>Worldwide collaboration.</b></p></div><div class="visual showcase" aria-label="Illustrative responsive website design preview"><div class="showcase-glow"></div><div class="desktop-screen"><div class="screen-chrome"><span></span><span></span><span></span><div>raiwebstudio.pages.dev</div><b>↗</b></div><div class="site-canvas"><div class="site-nav"><strong>Rai<span> Web Studio</span></strong><div>HOME&nbsp;&nbsp; ABOUT&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT</div><i>LET’S TALK ↗</i></div><div class="site-hero"><div class="site-copy"><small>BUILT FOR WHAT’S NEXT</small><h2>Make your <br>business <em>stand out.</em></h2><p>Thoughtful digital experiences that turn first impressions into lasting connections.</p><span>EXPLORE OUR SERVICES&nbsp; ↗</span></div><div class="site-art"><div class="art-orbit"></div><div class="art-card"><small>GROW WITH CONFIDENCE</small><b>Ideas into<br><em>impact.</em></b><span>✳ &nbsp; DESIGN · STRATEGY · DIGITAL</span></div><div class="art-dot"></div></div></div><div class="site-bottom"><div><b>01</b><span>Clear strategy</span></div><div><b>02</b><span>Distinctive design</span></div><div><b>03</b><span>Built to perform</span></div></div></div></div><div class="phone-screen"><div class="phone-speaker"></div><div class="phone-content"><div class="phone-nav"><b>Rai<span> Web Studio</span></b><i>☰</i></div><small>BUILT FOR WHAT’S NEXT</small><h3>Make your <br>business <em>stand out.</em></h3><p>Thoughtful digital experiences for growing businesses.</p><div class="phone-visual"><span>Ideas into<br><b>impact.</b></span><i>✳</i></div><div class="phone-cta">EXPLORE SERVICES&nbsp; ↗</div></div></div><div class="showcase-tag tag-top"><i>✳</i><span>Designed around your goals</span></div><div class="showcase-tag tag-bottom"><i>✓</i><span>Responsive on every screen</span></div></div></section>
 <div class="strip"><div class="wrap stripin"><small>POWERED BY THE TOOLS YOU TRUST</small><div class="tools"><b>WordPress</b><b>Elementor</b><b>Elementor Pro</b><b>Divi</b><b>WooCommerce</b><b>Shopify</b><b>HTML5</b><b>CSS3</b><b>JavaScript</b><b>Node.js</b><b>Figma</b><b>Meta Ads</b></div></div></div>
 <section class="section wrap" id="services"><div class="heading"><div><div class="eyebrow">WHAT WE DO</div><h2>Good websites do <br><span class="grad">more than look good.</span></h2></div><p>From your website and online store to your social channels, we help create a consistent, professional digital presence for your business.</p></div><div class="grid">
 <article class="card"><div class="num">01 / CORE SERVICE</div><div class="ico">✳</div><h3>WordPress design & development</h3><p>Professional, responsive WordPress websites built with Elementor, Elementor Pro, Divi and the right themes and plugins for your business.</p><a href="/services/wordpress-development/">Explore WordPress services ↗</a></article>
@@ -287,4 +350,46 @@ window.addEventListener('resize',()=>{if(window.innerWidth>760)closeMenu();});
  document.addEventListener('pointerup',()=>dot.style.opacity='1');
 })();
 </script>
+
+<script>
+(()=>{
+ const slider=document.querySelector('.hero-service-slider');
+ if(!slider)return;
+ const slides=[...slider.querySelectorAll('[data-service-slide]')];
+ const dots=[...slider.querySelectorAll('[data-service-dot]')];
+ const current=document.getElementById('service-current');
+ const previous=document.getElementById('service-prev');
+ const next=document.getElementById('service-next');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let active=0,timer=null;
+ const show=index=>{
+   active=(index+slides.length)%slides.length;
+   slides.forEach((slide,i)=>{
+     const selected=i===active;
+     slide.hidden=!selected;
+     slide.classList.toggle('is-active',selected);
+     slide.setAttribute('aria-hidden',String(!selected));
+   });
+   dots.forEach((dot,i)=>{
+     const selected=i===active;
+     dot.classList.toggle('is-active',selected);
+     if(selected)dot.setAttribute('aria-current','true');
+     else dot.removeAttribute('aria-current');
+   });
+   current.textContent=String(active+1).padStart(2,'0');
+ };
+ const stop=()=>{if(timer){window.clearInterval(timer);timer=null;}};
+ const start=()=>{stop();if(!reduced&&!document.hidden)timer=window.setInterval(()=>show(active+1),6000);};
+ previous.addEventListener('click',()=>{show(active-1);start();});
+ next.addEventListener('click',()=>{show(active+1);start();});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);start();}));
+ slider.addEventListener('mouseenter',stop);
+ slider.addEventListener('mouseleave',start);
+ slider.addEventListener('focusin',stop);
+ slider.addEventListener('focusout',event=>{if(!slider.contains(event.relatedTarget))start();});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ show(0);start();
+})();
+</script>
+
 </body></html>
